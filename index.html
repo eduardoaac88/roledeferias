@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rolês de férias com os pequenos</title>
+<meta name="claude:search" content="Guia de passeios de férias para mães e crianças da região de Campinas, para usar no celular. Mostra o próximo rolê, categorias como grátis, dia de chuva, museus e teatro, uma agenda por dia e um assistente de três perguntas para escolher o que fazer. Visual ensolarado em amarelo, coral e verde-água.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--areia:#FFF7EA;--sol:#FFC94A;--coral:#E2572B;--coral2:#C7451C;--verde:#0B5E62;--ink:#2B2118;--ink2:#5A4632;--ink3:#6E5A45;--linha:#EFDFC4;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--areia);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2','Nunito',sans-serif;margin:0;line-height:1.12;color:var(--ink)}
+a{color:var(--verde);font-weight:700}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;padding-bottom:96px;min-height:100vh}
+.topo{background:var(--sol);padding:16px 16px 18px;border-radius:0 0 28px 28px;display:flex;flex-direction:column;gap:12px}
+.topo-linha{display:flex;align-items:center;gap:12px;min-height:52px}
+.topo h1{font-size:28px}
+.topo .sub{font-size:15px;font-weight:700;color:#5A3E00}
+.voltar{flex:none;border:0;background:rgba(255,255,255,.65);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.chip{flex:none;border:1.5px solid #E5CFAB;background:#FFFDF8;color:var(--ink2);border-radius:999px;padding:0 16px;min-height:44px;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sec{font-size:21px;margin:22px 16px 10px}
+.pad{padding:0 16px}
+.lista{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.card{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--coral)}
+.card.col{flex-direction:column;gap:5px}
+.dia{flex:none;width:64px;text-align:center;background:#FFF1D6;border-radius:12px;padding:8px 2px;color:#8A2E0E;align-self:flex-start}
+.dia b{display:block;font:800 15px/1.2 'Baloo 2','Nunito',sans-serif}
+.dia span{font-size:13px;font-weight:800}
+.ctit{font-size:17px;font-weight:800;line-height:1.25}
+.cloc{font-size:14px;color:var(--ink3);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 8px;border-radius:8px;background:#F4ECDF;color:var(--ink2)}
+.t-of{background:#FDE3D6;color:#8A2E0E}.t-te{background:#F0E0F7;color:#6A2483}.t-re{background:#FFEDB8;color:#6E4A00}.t-mu{background:#E4E7FB;color:#2E3A8A}.t-al{background:#DCF1E2;color:#1C5A31}.t-ga{background:#FBDFEA;color:#86224A}.t-ou{background:#ECE6DD;color:#4D4237}
+.t-gr{background:var(--verde);color:#fff}.t-olho{background:#FFE2D3;color:#8A2E0E}
+.prox{background:var(--verde);border-color:var(--verde);color:#fff}
+.prox .dia{background:var(--sol);color:var(--ink)}
+.prox .cloc{color:#D8F0EE}
+.cta{display:flex;align-items:center;gap:14px;width:100%;background:var(--coral);color:#fff;border:0;border-radius:20px;padding:16px;text-align:left;cursor:pointer;min-height:84px;text-decoration:none}
+.cta b{display:block;font:800 21px/1.15 'Baloo 2','Nunito',sans-serif}
+.cta span{font-size:15px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 16px}
+.tile{border:0;border-radius:20px;padding:14px;min-height:108px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile .ic{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center}
+.tile b{display:block;font:800 18px/1.15 'Baloo 2','Nunito',sans-serif}
+.tile small{display:block;font-size:14px;font-weight:700;margin-top:2px}
+.tile.larga{grid-column:1/-1;min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.big{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:16px;min-height:52px;font-weight:800;font-size:16px;padding:0 16px;cursor:pointer;border:0;width:100%;text-align:center}
+.b-coral{background:var(--coral);color:#fff}.b-borda{background:#fff;color:var(--verde);border:2px solid var(--verde)}.b-sol{background:var(--sol);color:var(--ink)}
+.caixa{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:6px 16px}
+.info{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F3E8D6}
+.info:last-child{border-bottom:0}
+.info svg{flex:none;margin-top:2px}
+.info small{display:block;font-size:13px;color:var(--ink3);font-weight:700}
+.info div div{font-size:16px;font-weight:700}
+.info p{margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink2)}
+.obs{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.aviso{background:#FFE9A8;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45;color:#5A3E00;font-weight:700}
+.vazio{margin:18px 16px 0;background:#fff;border:1.5px dashed #E5CFAB;border-radius:18px;padding:18px;text-align:center;font-size:16px;color:var(--ink3)}
+.det{padding:18px 16px 24px;display:flex;flex-direction:column;gap:14px}
+.passo{font-size:15px;font-weight:800;color:var(--coral2)}
+.pontos{display:flex;gap:6px}.pontos i{width:36px;height:6px;border-radius:3px;background:#F4E2C4}.pontos i.on{background:var(--coral)}
+.opcoes{display:flex;flex-direction:column;gap:10px;padding:0 16px}
+.opcao{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1.5px solid var(--linha);border-radius:20px;padding:12px 14px;cursor:pointer;text-align:left;min-height:72px}
+.opcao:hover{border-color:var(--coral)}
+.opcao .bola{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 20px 'Baloo 2','Nunito',sans-serif;color:var(--ink)}
+.opcao b{display:block;font-size:19px;font-weight:800}
+.opcao span{font-size:15px;color:var(--ink3);font-weight:600}
+.ideia{background:#fff;border:1px solid var(--linha);border-radius:18px;padding:14px}
+.ideia b{display:block;font-size:17px}
+.ideia p{margin:3px 0 0;font-size:15px;color:var(--ink2)}
+.verde{background:var(--verde);color:#fff;border-radius:20px;padding:18px;margin:18px 16px 0}
+.verde h2{color:#fff;font-size:24px}
+.verde p{margin:6px 0 14px;font-size:16px}
+.rodape{margin:28px 16px 0;font-size:14px;color:var(--ink3);line-height:1.5}
+nav.abas{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.abas div{max-width:560px;margin:0 auto;display:flex}
+nav.abas button{flex:1;border:0;background:none;font-weight:800;font-size:13px;color:#7A6550;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;min-height:64px;padding:6px 2px}
+nav.abas button[aria-current=page]{color:var(--coral2)}
+nav.abas button[aria-current=page] svg{stroke:var(--coral2)}
+.carregando{padding:40px 16px;text-align:center;font-weight:700;color:var(--ink3)}
+@media (prefers-reduced-motion:no-preference){.card,.tile,.opcao{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<div id="app"><p class="carregando">Carregando os rolês…</p></div>
+<nav class="abas" aria-label="Menu principal"><div id="abas"></div></nav>
+<script>
+{
+const NOTION='https://app.notion.com/p/Rol-s-de-f-rias-com-os-pequenos-43dd9b45dfac81f79e32d94e232fde2f';
+const ENQUETE='https://tally.so/r/Vpl2Ey';
+const WD=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'],WDL=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MO=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const CATS={of:'Oficinas',te:'Teatro',re:'Recreação e colônias',mu:'Museus e ciência',al:'Ao ar livre',ga:'Comer e passear',ou:'Outros'};
+const PRECO={g:'Grátis','1':'Até R$100','2':'R$101 a 200','3':'Acima de R$200',c:'Valor a confirmar'};
+const CLIMA={c:'Coberto',l:'Ao ar livre',m:'Parte coberto'};
+const CHUVA={c:'Lugar coberto: dá para ir com chuva',l:'Ao ar livre: melhor em dia de sol',m:'Parte coberto: dá, mas confira'};
+const DIAS={'0':'domingo','2':'terça','3':'quarta','4':'quinta','5':'sexta','6':'sábado',F:'todos os dias de funcionamento',E:'datas especiais'};
+const IDADE_COD={'0':0,'3':3,'6':6,'9':9,'T':13};
+const SVG=(d,c='#C7451C',s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const IC={
+  voltar:'M15 6l-6 6 6 6',cal:'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M8 3v4M16 3v4',
+  pin:'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',
+  gente:'M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-3.5 3-4',
+  din:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2',
+  chuva:'M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0',
+  arv:'M12 3l-6 9h4l-4 6h12l-4-6h4zM12 18v3',museu:'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18',
+  teatro:'M4 5h16v5a8 8 0 0 1-16 0zM9 10h.01M15 10h.01M9.5 14a3.5 3.5 0 0 0 5 0',
+  pincel:'M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7c.5.4.3 2.3-3 2.3zM7.5 11.5h.01M10 7.5h.01M15 8h.01',
+  bola:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4 12h16M12 4c2.5 2.5 2.5 13.5 0 16M12 4c-2.5 2.5-2.5 13.5 0 16',
+  sorvete:'M8 21l4-11 4 11M6 10a6 6 0 0 1 12 0z',lista:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  casa:'M3 11l9-7 9 7M5 10v10h14V10',pergunta:'M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+  coracao:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',presente:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6-.5 6-1.5S14 5 12 9',
+  sol:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5'
+};
+const TILES=[
+  {k:'gratis',l:'Grátis',bg:'#D2EFE8',fg:'#0B4F45',ic:'din',f:x=>x.custo==='g'},
+  {k:'chuva',l:'Dia de chuva',bg:'#DCEEFA',fg:'#0B4A75',ic:'chuva',f:x=>x.clima==='c'||x.clima==='m'},
+  {k:'ar-livre',l:'Ao ar livre',bg:'#DCF1E2',fg:'#1C5A31',ic:'arv',f:x=>x.cat==='al'},
+  {k:'museus',l:'Museus e ciência',bg:'#E4E7FB',fg:'#2E3A8A',ic:'museu',f:x=>x.cat==='mu'},
+  {k:'teatro',l:'Teatro',bg:'#F0E0F7',fg:'#6A2483',ic:'teatro',f:x=>x.cat==='te'},
+  {k:'oficinas',l:'Oficinas',bg:'#FDE3D6',fg:'#8A2E0E',ic:'pincel',f:x=>x.cat==='of'},
+  {k:'recreacao',l:'Recreação e colônias',bg:'#FFEDB8',fg:'#6E4A00',ic:'bola',f:x=>x.cat==='re'},
+  {k:'comer',l:'Comer e passear',bg:'#FBDFEA',fg:'#86224A',ic:'sorvete',f:x=>x.cat==='ga'},
+  {k:'todos',l:'Ver todos os rolês',bg:'#F4ECDF',fg:'#4D4237',ic:'lista',f:()=>true,larga:true}
+];
+const IDEIAS=[
+  ['Piquenique','Cada família leva seu lanche e sua canga.'],
+  ['Ateliê livre','Tintas laváveis, giz, papel, colagens e massinha.'],
+  ['Clube de histórias','Livros, personagens e histórias inventadas.'],
+  ['Pequenos exploradores','Observar a natureza, sons, cores e texturas.'],
+  ['Brincadeiras de quintal','Bolhas de sabão, corda, amarelinha e jogos.']
+];
+const QUINTAIS=[
+  {t:'Quintal da Lua',r:'Região de Sumaré (confirmar endereço) · 4 a 10 anos, totalmente desfraldadas',d:'Colônia de 05 a 29/01/2027: oficinas criativas, música, culinária e vivências sensoriais. Horários flexíveis, 5 a 10 crianças por dia.',v:'R$90 meio período com 1 lanche · R$180 integral com 2 lanches e almoço. Reserva até 2 dias antes; 10% de desconto para irmãos.',u:'https://www.instagram.com/quintaldaluacafe/'},
+  {t:'O Quintal das Coisas',r:'Paulínia (confirmar endereço) · colônia de 5 a 10 anos',d:'Colônia 05 a 08 e 12 a 15/01/2027, das 13h às 17h (retirada até 17h30), 20 vagas por dia. Oficinas avulsas de manhã e à tarde: Fazendinha, Fantasia, Fundo do Mar, Jogos, Lua e Fantoches.',v:'R$85 por criança/dia (recreação + lanche) · oficina R$55 avulsa ou R$45 para inscrito na colônia. WhatsApp (19) 93619-6325.',u:'https://www.instagram.com/oquintaldascoisas/'}
+];
+const RECRE=[
+  ['Caramelo Recreação Infantil','Campinas e Indaiatuba · recreadores, brincadeiras e oficinas','caramelorecreacaoinfantil'],
+  ['Tio Will Recreação','Região de Campinas, confirmar deslocamento · bolhas gigantes, balões, mágicas e oficinas','tiowillrecreacao'],
+  ['Colorê Recreação Infantil','Itatiba e região · recreação, pintura facial, camarim e oficinas','colore.recreacaoinfantil'],
+  ['Recrearte Festas','Campinas · recreação móvel, gincanas, oficinas e jogos (antes, a partir de 3 anos)','recrearte_festas'],
+  ['Midiã, arteterapeuta','Região a combinar · vivências artísticas e oficinas criativas em grupo','midizarp']
+];
+const PERFIS=[
+  ['Culture Kids','Curadoria cultural, visitas mediadas, exposições e arte para famílias','culturekids_brasil'],
+  ['Pezinhos Mundo Afora','Passeios por região, bate-voltas, experiências imersivas e exposições','pezinhosmundoafora']
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d);};
+const dLonga=s=>{const d=pd(s);return WD[d.getDay()]+', '+d.getDate()+' de '+MO[d.getMonth()];};
+const dCurta=s=>{const d=pd(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1);};
+const hoje=ymd(new Date()),amanha=addD(hoje,1);
+const dCard=s=>s===hoje?'Hoje':s===amanha?'Amanhã':WD[pd(s).getDay()]+' '+pd(s).getDate();
+const hr=h=>h?h.replace(':00','h').replace(':','h'):'';
+
+let ITENS=[],ATUALIZADO='';
+const S={sp:false,passo:1,quando:null,idade:null,tempo:null,soGratis:false,lim:{}};
+let IDADE_SALVA=null;
+try{S.sp=localStorage.getItem('roles-sp')==='1';const v=localStorage.getItem('roles-idade');if(v!==null&&v!=='')IDADE_SALVA=+v;}catch(e){}
+S.idade=IDADE_SALVA;
+
+function prep(o,i){
+  const x=Object.assign({id:i,data:'',hora:'',ate:'',idades:'',diasGratis:'',clima:'',valor:'',link:'',obs:'',cidade:'',regiao:'c'},o);
+  x.ev=x.tipo==='d'&&!!x.data;
+  x.perto=x.regiao==='c';
+  x.ages=x.idades?x.idades.split('').map(c=>IDADE_COD[c]):null;
+  return x;
+}
+const longe=x=>!x.perto;
+const regiaoOk=x=>S.sp||x.perto;
+const idadeOk=(x,a)=>a==null||a<0||!x.ages||x.ages.includes(a);
+const vivo=x=>{
+  if(x.tipo==='r')return false;
+  if(x.ev)return (x.ate&&x.ate>x.data?x.ate:x.data)>=hoje;
+  return !x.ate||x.ate>=hoje;
+};
+const futuros=()=>ITENS.filter(x=>x.ev&&x.data>=hoje&&regiaoOk(x)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+const ordLugar=(a,b)=>(a.perto===b.perto?0:a.perto?-1:1)||((a.tipo==='o')-(b.tipo==='o'))||a.t.localeCompare(b.t,'pt');
+const lugares=()=>ITENS.filter(x=>!x.ev&&vivo(x)&&regiaoOk(x)).sort(ordLugar);
+const emCartaz=()=>ITENS.filter(x=>x.ev&&x.data<hoje&&x.ate>=hoje&&regiaoOk(x));
+
+function idadeTxt(x){
+  if(!x.ages)return 'Idade a confirmar';
+  const lo=Math.min(...x.ages),hi=Math.max(...x.ages);
+  if(hi===13)return lo===0?'Todas as idades':lo+' anos ou mais';
+  return lo+' a '+({0:2,3:5,6:8,9:12})[hi]+' anos';
+}
+function tags(x){
+  const t=[`<span class="tag t-${x.cat}">${esc(CATS[x.cat]||'Outros')}</span>`,
+    `<span class="tag${x.custo==='g'?' t-gr':''}">${esc(PRECO[x.custo]||'Valor a confirmar')}</span>`];
+  if(CLIMA[x.clima]&&!(x.cat==='al'&&x.clima==='l'))t.push(`<span class="tag">${CLIMA[x.clima]}</span>`);
+  t.push(`<span class="tag">${esc(idadeTxt(x))}</span>`);
+  if(x.ate&&!x.ev)t.push(`<span class="tag">Até ${dCurta(x.ate)}</span>`);
+  if(x.tipo==='o')t.push('<span class="tag t-olho">Confirmar se está aberto</span>');
+  if(longe(x))t.push(`<span class="tag">${x.regiao==='s'?'São Paulo':esc(x.cidade||'Mais longe')}</span>`);
+  return `<div class="tags">${t.join('')}</div>`;
+}
+function cardEv(x,cls=''){
+  return `<a class="card ${cls}" href="#role-${x.id}"><div class="dia"><b>${esc(dCard(x.data))}</b><span>${esc(hr(x.hora)||'—')}</span></div>
+  <div><div class="ctit">${esc(x.t)}</div><div class="cloc">${esc(x.local)}</div>${cls?'':tags(x)}</div></a>`;
+}
+function cardLugar(x){
+  const extra=x.ev?`<div class="cloc">Mais sessões até ${dCurta(x.ate)}</div>`:'';
+  return `<a class="card col" href="#role-${x.id}"><div class="ctit">${esc(x.t)}</div><div class="cloc">${esc(x.local)}</div>${extra}${tags(x)}</a>`;
+}
+function maisBtn(chave,total,passo){
+  const lim=S.lim[chave]||passo;
+  return total>lim?`<button class="big b-borda" data-mais="${chave}" data-passo="${passo}">Mostrar mais (${total-lim})</button>`:'';
+}
+const lim=(chave,passo)=>S.lim[chave]||passo;
+function grupos(evs){
+  const g={};evs.forEach(e=>(g[e.data]=g[e.data]||[]).push(e));
+  return Object.keys(g).sort().map(d=>`<h2 class="sec">${d===hoje?'Hoje · ':d===amanha?'Amanhã · ':''}${esc(dLonga(d))}</h2><div class="lista">${g[d].map(e=>cardEv(e)).join('')}</div>`).join('');
+}
+const chipSP=()=>`<div class="chips"><button class="chip" data-acao="sp" aria-pressed="${S.sp}">${S.sp?'✓ ':''}Incluir São Paulo e arredores</button></div>`;
+function topo(tit,sub,voltar,extra=''){
+  return `<header class="topo"><div class="topo-linha">${voltar?`<button class="voltar" data-acao="voltar" aria-label="Voltar">${SVG(IC.voltar,'#2B2118',24)}</button>`:''}
+  <div style="flex:1"><h1>${esc(tit)}</h1>${sub?`<div class="sub">${esc(sub)}</div>`:''}</div>
+  ${voltar?'':`<svg width="48" height="48" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="11" fill="#FFF3C4" stroke="#E2572B" stroke-width="3"/><g stroke="#E2572B" stroke-width="3" stroke-linecap="round"><path d="M26 4v6M26 42v6M4 26h6M42 26h6M10.4 10.4l4.2 4.2M37.4 37.4l4.2 4.2M10.4 41.6l4.2-4.2M37.4 14.6l4.2-4.2"/></g></svg>`}
+  </div>${extra}</header>`;
+}
+
+/* ---------- telas ---------- */
+function telaInicio(){
+  const evs=futuros(),pl=lugares(),nx=evs[0];
+  const tiles=TILES.map(t=>{
+    const n=evs.filter(t.f).length+pl.filter(t.f).length;
+    return `<button class="tile${t.larga?' larga':''}" style="background:${t.bg};color:${t.fg}" data-ir="cat-${t.k}"><span class="ic">${SVG(IC[t.ic],t.fg)}</span><span><b>${t.l}</b><small>${n} ${n===1?'opção':'opções'}</small></span></button>`;
+  }).join('');
+  return topo('Rolês de férias','Campinas e região · dezembro e janeiro',false,chipSP())+
+  `<div class="pad" style="margin-top:18px"><a class="cta" href="#oque">${SVG(IC.pergunta,'#fff',36)}<span><b>O que fazer hoje?</b><span>Responda 3 perguntas e veja sugestões</span></span></a></div>`+
+  (nx?`<h2 class="sec">Próximo rolê com hora marcada</h2><div class="lista">${cardEv(nx,'prox')}</div>`:'')+
+  `<h2 class="sec">O que vocês procuram?</h2><div class="tiles">${tiles}</div>
+  <div class="pad" style="margin-top:12px"><a class="cta" href="#juntas" style="background:var(--verde)">${SVG(IC.coracao,'#fff',34)}<span><b>Rolês organizados por nós</b><span>Piquenique, ateliê, histórias e mais</span></span></a></div>`+rodape();
+}
+function telaCat(k){
+  const t=TILES.find(z=>z.k===k)||TILES[8];
+  const evs=futuros().filter(t.f),pl=lugares().filter(t.f),cart=emCartaz().filter(t.f);
+  let h=topo(t.l,`${evs.length} com data · ${pl.length+cart.length} sem data`,true,chipSP());
+  if(evs.length)h+=`<h2 class="sec">Com data marcada</h2><div class="lista">${evs.slice(0,lim('ev'+k,10)).map(e=>cardEv(e)).join('')}${maisBtn('ev'+k,evs.length,10)}</div>`;
+  const sem=cart.concat(pl);
+  if(sem.length)h+=`<h2 class="sec">Sem data: vá quando quiser</h2><div class="lista">${sem.slice(0,lim('pl'+k,12)).map(cardLugar).join('')}${maisBtn('pl'+k,sem.length,12)}</div>`;
+  if(k==='gratis'){
+    const dg=lugares().filter(x=>x.custo!=='g'&&x.diasGratis&&x.diasGratis!=='F');
+    if(dg.length)h+=`<h2 class="sec">Grátis em alguns dias</h2><div class="lista">${dg.map(x=>cardLugar(x).replace('</a>',`<div class="cloc">Grátis: ${esc(diasTxt(x))}</div></a>`)).join('')}</div>`;
+  }
+  if(!evs.length&&!sem.length)h+=`<div class="vazio">Nada por aqui por enquanto.${S.sp?'':' Experimente incluir São Paulo e arredores.'}</div>`;
+  return h+rodape();
+}
+function telaAgenda(){
+  const evs=futuros();
+  return topo('Agenda das férias','Tudo com data marcada, em ordem',false,chipSP())+(evs.length?grupos(evs):'<div class="vazio">Não há mais eventos com data no guia.</div>')+rodape();
+}
+function diasTxt(x){
+  const d=x.diasGratis.split('').map(c=>DIAS[c]).filter(Boolean);
+  if(!d.length)return '';
+  const sem=d.filter(v=>WDL.includes(v)),out=d.filter(v=>!WDL.includes(v));
+  const lst=sem.length===6&&!x.diasGratis.includes('1')?['todos os dias em que abre']:sem.length?[sem.length>1?sem.slice(0,-1).join(', ')+' e '+sem.at(-1):sem[0]]:[];
+  return lst.concat(out).join('; ');
+}
+function telaRole(id){
+  const x=ITENS[id];
+  if(!x)return topo('Rolê não encontrado','',true)+'<div class="vazio">Esse rolê não está mais no guia.</div>';
+  let quando;
+  if(x.ev){
+    quando=dLonga(x.data)+(x.hora?' · '+hr(x.hora)+(x.horaFim?' às '+hr(x.horaFim):''):' · horário a confirmar');
+    if(x.dataFim&&x.dataFim!==x.data)quando+=' até '+dLonga(x.dataFim);
+  }else quando=x.tipo==='o'?'Sem data · confirme se está aberto':'Sem data marcada · vá quando quiser';
+  const quando2=x.ate&&(!x.ev||x.ate>x.data)?(x.ev?'Mais sessões até ':'Em cartaz até ')+dLonga(x.ate):'';
+  const onde=x.local+(x.cidade&&!x.local.includes(x.cidade.split(',')[0])&&x.cidade!=='A confirmar'?' · '+x.cidade:'');
+  const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.local+(x.cidade&&x.cidade!=='A confirmar'?', '+x.cidade:''));
+  const msg='Bora? '+x.t+' · '+(x.ev?dLonga(x.data)+(x.hora?' às '+hr(x.hora):''):'sem data marcada')+' · '+x.local+(x.link?' · '+x.link:'');
+  const linha=(ic,rot,val,p)=>`<div class="info">${SVG(IC[ic])}<div><small>${rot}</small><div>${esc(val)}</div>${p?`<p>${esc(p)}</p>`:''}</div></div>`;
+  const dg=x.diasGratis?diasTxt(x):'';
+  const obs=esc(x.obs).replace(/https?:\/\/[^\s<]+/g,u=>{const m=u.match(/[.,;)]+$/),f=m?m[0]:'',l=f?u.slice(0,-f.length):u;return `<a href="${l}" target="_blank" rel="noopener">${l.replace(/^https?:\/\/(www\.)?/,'').slice(0,40)}${l.length>48?'…':''}</a>${f}`;});
+  return `<header class="topo"><div class="topo-linha"><button class="voltar" data-acao="voltar" aria-label="Voltar">${SVG(IC.voltar,'#2B2118',24)}</button><div style="flex:1"></div></div>
+  <div style="display:flex;flex-direction:column;gap:10px;padding:0 4px"><span class="tag t-${x.cat}" style="align-self:flex-start">${esc(CATS[x.cat]||'Outros')}</span><h1 style="font-size:30px">${esc(x.t)}</h1></div></header>
+  <div class="det"><div class="caixa">
+  ${linha('cal','Quando',quando,quando2)}
+  ${linha('pin','Onde',onde)}
+  ${linha('gente','Idade',idadeTxt(x))}
+  ${linha('din','Valor (1 adulto + 1 criança)',PRECO[x.custo]||'Valor a confirmar',x.valor&&x.valor!==PRECO[x.custo]?x.valor:'')}
+  ${dg?linha('presente','Grátis em',dg.charAt(0).toUpperCase()+dg.slice(1)):''}
+  ${linha('chuva','Se chover',CHUVA[x.clima]||'A confirmar')}
+  </div>
+  ${x.obs?`<div class="obs">${obs}</div>`:''}
+  <div class="aviso">Antes de sair, confirme data, horário, valor e vagas no site oficial ou com o local.</div>
+  <a class="big b-coral" href="${esc(maps)}" target="_blank" rel="noopener">${SVG(IC.pin,'#fff')} Como chegar</a>
+  ${x.link?`<a class="big b-sol" href="${esc(x.link)}" target="_blank" rel="noopener">Ver site oficial</a>`:''}
+  <a class="big b-borda" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar no grupo do WhatsApp</a>
+  <a href="${NOTION}" target="_blank" rel="noopener" style="text-align:center;font-size:15px;padding:12px">Ver no guia completo</a>
+  </div>`;
+}
+/* O que fazer? */
+function janela(){
+  const dow=pd(hoje).getDay();
+  const sab=dow===0?addD(hoje,-1):addD(hoje,6-dow);
+  const fds=dow===0?[hoje]:[sab,addD(sab,1)];
+  return {hoje:{l:'Hoje',sub:dLonga(hoje),ds:[hoje]},amanha:{l:'Amanhã',sub:dLonga(amanha),ds:[amanha]},
+    fds:{l:'Fim de semana',sub:fds.map(d=>dCard(d)).join(' e '),ds:fds},qq:{l:'Qualquer dia',sub:'Todas as férias',ds:null}};
+}
+const IDADES=[[0,'0 a 2 anos'],[3,'3 a 5 anos'],[6,'6 a 8 anos'],[9,'9 a 12 anos'],[13,'13 anos ou mais'],[-1,'Idades diferentes']];
+const TEMPOS={sol:['Sol','Pode ser ao ar livre','#FFE9A8',IC.sol],chuva:['Chuva','Só lugar coberto','#DCEEFA',IC.chuva],tanto:['Tanto faz','Mostrar tudo','#F4ECDF',IC.lista]};
+function telaOque(){
+  const W=janela();
+  if(S.passo<4){
+    const qs={
+      1:['Quando vocês querem sair?','Escolha um dia. Depois dá para mudar.',Object.entries(W).map(([k,w],i)=>({v:k,l:w.l,sub:w.sub,bola:String(i+1),bg:'#FFE9A8'})),'quando'],
+      2:['Qual a idade da criança?','Se forem várias, escolha "Idades diferentes". O app lembra a resposta na próxima vez.',IDADES.map(([v,l])=>({v,l,sub:v<0?'Mostra tudo':'',bola:v<0?'+':String(v),bg:'#DCF1E2'})),'idade'],
+      3:['Como está o tempo?','Se chover, mostramos só lugares cobertos.',Object.entries(TEMPOS).map(([k,t])=>({v:k,l:t[0],sub:t[1],svg:t[3],bg:t[2]})),'tempo']
+    }[S.passo];
+    return topo('O que fazer?','',S.passo>1)+
+    `<div class="pad" style="margin:18px 0 14px;display:flex;flex-direction:column;gap:8px"><div class="passo">Pergunta ${S.passo} de 3</div><div class="pontos">${[1,2,3].map(i=>`<i class="${i<=S.passo?'on':''}"></i>`).join('')}</div>
+    <h2 style="font-size:30px;margin-top:6px">${qs[0]}</h2><p style="margin:0;color:var(--ink3);font-weight:600">${qs[1]}</p>${S.passo===3&&S.idade!==null?`<div class="chips"><button class="chip" data-passo-ir="2">Idade: ${esc((IDADES.find(i=>i[0]===S.idade)||[0,''])[1])} ✎</button></div>`:''}</div>
+    <div class="opcoes">${qs[2].map(o=>`<button class="opcao" data-resp="${qs[3]}" data-v="${o.v}"><span class="bola" style="background:${o.bg}">${o.svg?SVG(o.svg,'#2B2118',24):esc(o.bola)}</span><span><b>${esc(o.l)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}</span></button>`).join('')}</div>`;
+  }
+  const w=W[S.quando],a=S.idade,chuva=S.tempo==='chuva';
+  const ok=x=>regiaoOk(x)&&idadeOk(x,a)&&(!S.soGratis||x.custo==='g')&&(!chuva||x.clima==='c'||x.clima==='m');
+  const evs=ITENS.filter(x=>x.ev&&ok(x)&&(w.ds?w.ds.includes(x.data):x.data>=hoje)).sort((p,q)=>(p.data+p.hora).localeCompare(q.data+q.hora));
+  let pl=lugares().filter(x=>ok(x)&&x.tipo!=='o');
+  if(S.tempo==='sol')pl=pl.filter(x=>x.clima==='l').concat(pl.filter(x=>x.clima!=='l'));
+  if(chuva)pl=pl.filter(x=>x.clima==='c').concat(pl.filter(x=>x.clima!=='c'));
+  const n=evs.length;
+  const resp=[[w.l,1],[(IDADES.find(i=>i[0]===a)||[0,'Idade'])[1],2],[TEMPOS[S.tempo][0],3]];
+  let h=topo(n?n+(n===1?' rolê com hora marcada':' rolês com hora marcada'):'Ideias para vocês','Toque numa resposta para mudar',true,
+    `<div class="chips">${resp.map(([l,p])=>`<button class="chip" data-passo-ir="${p}">${esc(l)} ✎</button>`).join('')}</div>`);
+  h+=`<div class="pad" style="margin-top:14px"><div class="chips"><button class="chip" data-acao="gratis" aria-pressed="${S.soGratis}">${S.soGratis?'✓ ':''}Só grátis</button><button class="chip" data-acao="sp" aria-pressed="${S.sp}">${S.sp?'✓ ':''}Incluir São Paulo e arredores</button></div></div>`;
+  h+=n?grupos(evs.slice(0,lim('oqev',20)))+`<div class="lista" style="margin-top:10px">${maisBtn('oqev',n,20)}</div>`:`<div class="vazio">Nenhum rolê com hora marcada ${w.ds?'nesse dia':''} para essas respostas. Que tal um lugar sem data?</div>`;
+  h+=`<h2 class="sec">Sem hora marcada: vá quando quiser</h2>`+(pl.length?`<div class="lista">${pl.slice(0,lim('oqpl',6)).map(cardLugar).join('')}${maisBtn('oqpl',pl.length,6)}</div>`:'<div class="vazio">Nenhum lugar para essas respostas.</div>');
+  h+=`<div class="pad" style="margin-top:16px"><button class="big b-borda" data-acao="recomecar">Recomeçar as perguntas</button></div>`;
+  if(!w.ds||w.ds.some(d=>pd(d).getDay()===1))h+=`<p class="rodape">Muitos museus fecham às segundas. Confira antes de sair.</p>`;
+  return h+rodape();
+}
+function telaJuntas(){
+  const cias=ITENS.filter(x=>x.tipo==='r');
+  return topo('Fazer juntas','Encontros simples, sem obrigação',false)+
+  `<div class="verde"><h2>Bora combinar?</h2><p>Conte o que vocês têm vontade de fazer e quais horários funcionam. É uma enquete de interesse, sem compromisso e sem pagamento. O nome é opcional.</p>
+  <a class="big b-sol" href="${ENQUETE}" target="_blank" rel="noopener">Responder a enquete</a><p style="margin:12px 0 0;font-size:15px;font-weight:700;color:#D8F0EE">Grupo dos rolês: link em breve!</p></div>
+  <h2 class="sec">O que podemos fazer juntas?</h2><div class="lista">${IDEIAS.map(([t,d])=>`<div class="ideia"><b>${t}</b><p>${d}</p></div>`).join('')}</div>
+  <h2 class="sec">Como combinar?</h2><div class="pad"><div class="caixa">
+  ${['Compartilhe suas ideias na enquete ou no grupo.','Escolhemos a data, o lugar e o que precisamos levar.','Se houver materiais ou recreação contratada, combinamos os custos antes.'].map((t,i)=>`<div class="info"><span class="tag t-re" style="flex:none">${i+1}</span><div><div>${t}</div></div></div>`).join('')}
+  </div><p class="rodape" style="margin:10px 0 0">Cada criança fica sob responsabilidade de seu acompanhante; participar ou ajudar na organização é sempre opcional. Não há encontros confirmados nem reservas nesta seção.</p>
+  <div class="aviso" style="margin-top:12px">Um encontro simples no parque já é um ótimo rolê. Não precisamos preencher a agenda das férias!</div></div>
+  <h2 class="sec">Quintais e colônias</h2><div class="lista">${QUINTAIS.map(q=>`<div class="ideia"><b>${q.t}</b><p style="font-weight:700;color:var(--ink3)">${q.r}</p><p>${q.d}</p><p style="font-weight:800;color:var(--verde)">${q.v}</p><p><a href="${q.u}" target="_blank" rel="noopener">Ver perfil</a></p></div>`).join('')}</div>
+  <h2 class="sec">Recreação para contratar em grupo</h2><div class="lista">${RECRE.map(([t,d,u])=>`<a class="card col" href="https://www.instagram.com/${u}/" target="_blank" rel="noopener"><div class="ctit">${t}</div><div class="cloc">${d}</div><div class="cloc" style="color:var(--verde);font-weight:800">@${u}</div></a>`).join('')}</div>
+  <p class="rodape" style="margin-top:10px">Opções para dividir o custo entre famílias. Não há contratação nem orçamento fechado.</p>
+  <h2 class="sec">Perfis para ficar de olho</h2><div class="lista">${PERFIS.map(([t,d,u])=>`<a class="card col" href="https://www.instagram.com/${u}/" target="_blank" rel="noopener"><div class="ctit">${t}</div><div class="cloc">${d}</div></a>`).join('')}</div>
+  ${cias.length?`<h2 class="sec">Companhias de teatro infantil</h2><div class="lista">${cias.map(x=>`<a class="card col" href="${esc(x.link||NOTION)}" target="_blank" rel="noopener"><div class="ctit">${esc(x.t)}</div><div class="cloc">${esc(x.local)}</div></a>`).join('')}</div>`:''}`+rodape();
+}
+function rodape(){
+  return `<p class="rodape">Guia colaborativo com informações públicas, consultadas até ${ATUALIZADO?dCurta(ATUALIZADO)+'/'+ATUALIZADO.slice(0,4):'dezembro'}. Valores a confirmar não significam gratuidade. Antes de sair ou reservar, confirme tudo no site oficial ou com o organizador. <a href="${NOTION}" target="_blank" rel="noopener">Ver o guia completo no Notion</a></p>`;
+}
+
+/* ---------- navegação ---------- */
+const ABAS=[['inicio','Início',IC.casa],['oque','O que fazer?',IC.pergunta],['agenda','Agenda',IC.cal],['juntas','Juntas',IC.coracao]];
+let navegou=false,ultima='';
+function rota(){return (location.hash||'').replace('#','')||'inicio';}
+function render(){
+  const r=rota(),app=document.getElementById('app');
+  let h;
+  if(r.startsWith('cat-'))h=telaCat(r.slice(4));
+  else if(r.startsWith('role-'))h=telaRole(+r.slice(5));
+  else h={oque:telaOque,agenda:telaAgenda,juntas:telaJuntas}[r]?.()??telaInicio();
+  app.innerHTML=h;
+  const aba=r==='oque'?'oque':r==='agenda'?'agenda':r==='juntas'?'juntas':'inicio';
+  document.getElementById('abas').innerHTML=ABAS.map(([k,l,ic])=>`<button data-ir="${k}" ${k===aba?'aria-current="page"':''}>${SVG(ic,'#7A6550',24)}${l}</button>`).join('');
+  if(r!==ultima){window.scrollTo(0,0);ultima=r;}
+  window.claude?.hot?.snapshot?.(()=>S);
+}
+function ir(h){navegou=true;if(rota()===h)render();else location.hash=h;}
+addEventListener('hashchange',()=>{navegou=true;render();});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const d=b.dataset;
+  if(d.ir){ir(d.ir);return;}
+  if(d.mais){S.lim[d.mais]=(S.lim[d.mais]||+d.passo)+(+d.passo);render();return;}
+  if(d.resp){S[d.resp]=d.resp==='idade'?+d.v:d.v;if(d.resp==='idade'){IDADE_SALVA=S.idade;try{localStorage.setItem('roles-idade',String(S.idade));}catch(e){}}S.lim={};S.passo=(S.quando&&S.idade!==null&&S.tempo)?4:(S.passo===1&&S.idade!==null?3:S.passo+1);render();window.scrollTo(0,0);return;}
+  if(d.passoIr){S.passo=+d.passoIr;render();window.scrollTo(0,0);return;}
+  const a=d.acao;
+  if(a==='sp'){S.sp=!S.sp;S.lim={};try{localStorage.setItem('roles-sp',S.sp?'1':'0');}catch(e){}render();}
+  else if(a==='gratis'){S.soGratis=!S.soGratis;render();}
+  else if(a==='recomecar'){Object.assign(S,{passo:1,quando:null,idade:IDADE_SALVA,tempo:null,lim:{}});render();window.scrollTo(0,0);}
+  else if(a==='voltar'){
+    const r=rota();
+    if(r==='oque'&&S.passo>1&&S.passo<4){S.passo--;render();}
+    else if(r==='oque'&&S.passo>=4){S.passo=3;render();}
+    else if(navegou&&history.length>1)history.back();
+    else location.hash='inicio';
+  }
+});
+addEventListener('claude:export',e=>e.detail.setRows('#app',ITENS.filter(vivo).map(x=>({Rolê:x.t,Quando:x.ev?dLonga(x.data)+(x.hora?' '+x.hora:''):'Sem data',Onde:x.local,Categoria:CATS[x.cat]||'',Idade:idadeTxt(x),Valor:x.valor||PRECO[x.custo]||'',Link:x.link}))));
+
+function iniciar(dados){
+  if(dados&&typeof dados==='object'&&'passo' in dados)Object.assign(S,dados);
+  fetch('dados.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{
+    ATUALIZADO=j.atualizado||'';ITENS=j.itens.map(prep);render();
+  }).catch(()=>{document.getElementById('app').innerHTML='<div class="vazio">Não consegui carregar os rolês. Confira a internet e tente abrir de novo.</div>';});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(iniciar):iniciar(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
